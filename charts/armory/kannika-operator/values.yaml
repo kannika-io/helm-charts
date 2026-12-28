@@ -2,7 +2,7 @@ image:
   repository: quay.io/kannika/kannika-operator
   pullPolicy: IfNotPresent
   # Overrides the image tag whose default is the chart appVersion.
-  tag: "0.19.4"
+  tag: "0.20.0"
 imagePullSecrets: []
 nameOverride: ""
 fullnameOverride: ""
@@ -24,7 +24,7 @@ config:
   coreImage:
     repository: quay.io/kannika/kannika-core
     pullPolicy: IfNotPresent
-    tag: "0.19.4"
+    tag: "0.20.0"
   logging:
     # The format of the logs.
     # Can be "json" or "text".
@@ -48,7 +48,7 @@ config:
       port: 8082
   # Storage settings
   storage:
-    # The storage class to use
+    # The storage class to use for Volume Storages
     # If not set, the operator will attempt to detect the correct storage class to use.
     class: ""
   # Default settings for pods that are spawned by the operator
@@ -192,6 +192,18 @@ config:
         #        memory: "256Mi"
         #        cpu: "500m"
   restore:
+    # The state a Restore needs to resume, such as its Restore Reports.
+    state:
+      # Default settings for the volume on which each Restore keeps its state.
+      # Changes only apply to volumes that are created afterwards.
+      volume:
+        # The storage class to use.
+        # If not set, the default storage class of the cluster is used.
+        # The `.config.storage.class` setting is not used for these volumes.
+        storageClass: ""
+        # The capacity of the volume.
+        # Can be overridden for each Restore with `.spec.state.volume.capacity`.
+        capacity: 1Gi
     pod:
       # Service account to use for each Restore pod
       # This takes precedence over the `.pod.serviceAccountName` setting.
@@ -264,7 +276,7 @@ config:
   schemaRegistryImage:
     repository: quay.io/kannika/kannika-registry-backup
     pullPolicy: IfNotPresent
-    tag: "0.19.4"
+    tag: "0.20.0"
   schemaRegistryBackup:
     pod:
       # Service account to use for each SchemaRegistryBackup pod

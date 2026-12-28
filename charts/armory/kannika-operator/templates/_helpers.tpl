@@ -78,9 +78,9 @@ If none are defined, an empty array is returned.
 
 {{- define "kannika-operator.eventGatewayServiceUrl" -}}
 {{- if .Values.config.eventGateway.enabled }}
-  {{- $name := default .Values.config.eventGateway.service.name "event-gateway" }}
-  {{- $namespace := default .Values.config.eventGateway.service.namespace .Release.Namespace }}
-  {{- $port := default .Values.config.eventGateway.service.port 8082 }}
+  {{- $name := .Values.config.eventGateway.service.name | default "event-gateway" }}
+  {{- $namespace := .Values.config.eventGateway.service.namespace | default .Release.Namespace }}
+  {{- $port := .Values.config.eventGateway.service.port | default 8082 | int }}
   {{- printf "http://%s.%s.svc.cluster.local:%d" $name $namespace $port }}
 {{- else -}}
   {{- printf "" }}

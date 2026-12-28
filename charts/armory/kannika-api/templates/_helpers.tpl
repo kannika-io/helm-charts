@@ -35,6 +35,12 @@ Base labels plus version label
 app.kubernetes.io/version: "{{ .Chart.AppVersion }}"
 {{- end -}}
 
+{{- define "kannika-api.eventGatewayLabels" -}}
+{{- $labels := include "kannika-api.labels" . | fromYaml -}}
+{{- $_ := set $labels "app.kubernetes.io/component" "event-gateway" -}}
+{{- toYaml $labels -}}
+{{- end -}}
+
 {{/*
 {{- end -}}
 
@@ -234,5 +240,58 @@ true
     secretKeyRef:
       name: {{ $secretName }}
       key: {{ $passKey }}
+{{- end }}
+{{- end -}}
+
+{{- define "kannika-api.confidentialClientEnabled" -}}
+{{- $oidc := .Values.config.security.oidc -}}
+{{- if not (has $oidc.clientType (list "public" "confidential")) -}}
+  {{- fail (printf "`api.config.security.oidc.clientType` is %q but must be `public` or `confidential`." $oidc.clientType) -}}
+{{- end -}}
+{{- if and .Values.config.security.enabled (eq $oidc.clientType "confidential") -}}
+  {{- range $value := list "issuerUri" "clientId" "clientAuthenticationMethod" "scope" "redirectUri" "sessionTimeout" -}}
+    {{- if empty (get $oidc $value) -}}
+      {{- fail (printf "Set `api.config.security.oidc.%s` when `api.config.security.oidc.clientType` is `confidential`." $value) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $credential := "clientSecret" -}}
+  {{- if eq $oidc.clientAuthenticationMethod "private_key_jwt" -}}
+    {{- $credential = "privateKey" -}}
+  {{- else if not (has $oidc.clientAuthenticationMethod (list "client_secret_basic" "client_secret_post")) -}}
+    {{- fail (printf "`api.config.security.oidc.clientAuthenticationMethod` is %q but must be `client_secret_basic`, `client_secret_post` or `private_key_jwt`." $oidc.clientAuthenticationMethod) -}}
+  {{- end -}}
+  {{- if empty (get $oidc.secret (printf "%sKey" $credential)) -}}
+    {{- fail (printf "Set `api.config.security.oidc.secret.%sKey` when `api.config.security.oidc.clientAuthenticationMethod` is `%s`." $credential $oidc.clientAuthenticationMethod) -}}
+  {{- end -}}
+  {{- if $oidc.secret.create -}}
+    {{- if empty (get $oidc $credential) -}}
+      {{- fail (printf "Set `api.config.security.oidc.%s`, or set `api.config.security.oidc.secret.create` to false and `api.config.security.oidc.secret.name` to an existing Secret, when `api.config.security.oidc.clientAuthenticationMethod` is `%s`." $credential $oidc.clientAuthenticationMethod) -}}
+    {{- end -}}
+  {{- else if empty $oidc.secret.name -}}
+    {{- fail "Set `api.config.security.oidc.secret.name` to an existing Secret when `api.config.security.oidc.secret.create` is false." -}}
+  {{- end -}}
+true
+{{- end -}}
+{{- end -}}
+
+{{- define "kannika-api.confidentialClientSecretName" -}}
+{{- .Values.config.security.oidc.secret.name | default (printf "%s-oidc" (include "kannika-api.name" .)) -}}
+{{- end -}}
+
+{{- define "kannika-api.confidentialClientEnvVars" -}}
+{{- $oidc := .Values.config.security.oidc -}}
+{{- $secretName := include "kannika-api.confidentialClientSecretName" . -}}
+{{- if eq $oidc.clientAuthenticationMethod "private_key_jwt" }}
+- name: KANNIKA_SECURITY_OIDC_PRIVATE_KEY
+  valueFrom:
+    secretKeyRef:
+      name: {{ $secretName }}
+      key: {{ $oidc.secret.privateKeyKey }}
+{{- else }}
+- name: SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_OIDC_CLIENTSECRET
+  valueFrom:
+    secretKeyRef:
+      name: {{ $secretName }}
+      key: {{ $oidc.secret.clientSecretKey }}
 {{- end }}
 {{- end -}}

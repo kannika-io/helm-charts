@@ -2,7 +2,7 @@ image:
   repository: quay.io/kannika/kannika-api
   pullPolicy: IfNotPresent
   # Overrides the image tag whose default is the chart appVersion.
-  tag: "0.19.4"
+  tag: "0.20.0"
 imagePullSecrets: []
 nameOverride: ""
 fullnameOverride: ""
@@ -96,6 +96,21 @@ config:
       issuerUri: ""
       audience: ""
       principalClaimName: ""
+      clientType: "public"
+      clientId: ""
+      clientAuthenticationMethod: ""
+      scope: "openid profile email"
+      redirectUri: ""
+      sessionTimeout: "30m"
+      clientSecret: ""
+      privateKey: ""
+      secret:
+        create: true
+        name: ""
+        clientSecretKey: "clientSecret"
+        privateKeyKey: "privateKey"
+  cors:
+    allowedOrigins: []
   # The Service to call for information about the operator
   operatorService:
     # Whether the API should call the Service
@@ -119,7 +134,7 @@ config:
           enabled: true
           # How often scraped metrics are persisted to the database.
           # Lower values keep the database more up-to-date but increase write load.
-          # The first scrape after startup always persists immediately, regardless of this interval.
+          # The metrics are also persisted when the last viewer of a backup leaves and when the API stops.
           interval: "5m"
         # Whether to start scrape workers for all discovered backup pods on API startup.
         # When enabled, the API proactively scrapes metrics from all running backup pods

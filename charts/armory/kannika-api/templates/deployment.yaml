@@ -60,6 +60,9 @@ spec:
             {{- toYaml . | nindent 12 }}
             {{- end }}
             {{- include "kannika-api.basicAuthEnvVars" . | nindent 12 }}
+            {{- if include "kannika-api.confidentialClientEnabled" . }}
+            {{- include "kannika-api.confidentialClientEnvVars" . | nindent 12 }}
+            {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ include "kannika-api.name" . }}

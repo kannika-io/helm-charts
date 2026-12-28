@@ -95,6 +95,15 @@ rules:
   verbs:
     - get
 
+# Scale Deployments/StatefulSets down to zero
+- apiGroups: [ "apps" ]
+  resources:
+    - deployments/scale
+    - statefulsets/scale
+  verbs:
+    - get
+    - patch
+
 # Detect and install storage classes
 - apiGroups:
     - storage.k8s.io
