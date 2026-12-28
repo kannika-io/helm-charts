@@ -12,6 +12,9 @@ data:
   USER_INACTIVITY_TIMEOUT_SECONDS: {{.Values.config.security.userInactivityTimeoutSeconds | quote}}
   {{- end }}
   {{- if .Values.config.security.oidc.enabled }}
+  {{- if include "kannika-console.confidentialClientEnabled" . }}
+  OIDC_CLIENT_TYPE: {{ .Values.config.security.oidc.clientType | quote }}
+  {{- end }}
   {{- if .Values.config.security.oidc.clientId }}
   OIDC_CLIENT_ID: {{.Values.config.security.oidc.clientId | quote }}
   {{- end }}

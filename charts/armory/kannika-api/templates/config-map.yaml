@@ -22,6 +22,16 @@ data:
   {{- if .Values.config.security.oidc.principalClaimName }}
   KANNIKA_SECURITY_OIDC_PRINCIPAL_CLAIM_NAME: {{ .Values.config.security.oidc.principalClaimName | quote }}
   {{- end }}
+  {{- if include "kannika-api.confidentialClientEnabled" . }}
+  SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_OIDC_CLIENTID: {{ .Values.config.security.oidc.clientId | quote }}
+  SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_OIDC_CLIENTAUTHENTICATIONMETHOD: {{ .Values.config.security.oidc.clientAuthenticationMethod | quote }}
+  SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_OIDC_SCOPE: {{ splitList " " .Values.config.security.oidc.scope | compact | join "," | quote }}
+  SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_OIDC_REDIRECTURI: {{ .Values.config.security.oidc.redirectUri | quote }}
+  SERVER_SERVLET_SESSION_TIMEOUT: {{ .Values.config.security.oidc.sessionTimeout | quote }}
+  {{- end }}
+  {{- end }}
+  {{- with .Values.config.cors.allowedOrigins }}
+  KANNIKA_CORS_ALLOWED_ORIGINS: {{ join "," . | quote }}
   {{- end }}
   {{- if .Values.config.operatorService.enabled }}
   KANNIKA_OPERATOR_SERVICE_URL: {{ include "kannika-api.operatorServiceUrl" . }}

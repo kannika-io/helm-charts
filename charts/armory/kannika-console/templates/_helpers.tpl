@@ -83,3 +83,13 @@ If none are defined, an empty array is returned.
     {{ .Values.replicaCount | int }}
   {{- end -}}
 {{- end -}}
+
+{{- define "kannika-console.confidentialClientEnabled" -}}
+{{- $clientType := .Values.config.security.oidc.clientType -}}
+{{- if not (has $clientType (list "public" "confidential")) -}}
+  {{- fail (printf "`console.config.security.oidc.clientType` is %q but must be `public` or `confidential`." $clientType) -}}
+{{- end -}}
+{{- if eq $clientType "confidential" -}}
+true
+{{- end -}}
+{{- end -}}

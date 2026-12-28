@@ -192,12 +192,12 @@ spec:
                                       type: object
                                   type: object
                                 matchLabelKeys:
-                                  description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                                  description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set.
                                   items:
                                     type: string
                                   type: array
                                 mismatchLabelKeys:
-                                  description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                                  description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set.
                                   items:
                                     type: string
                                   type: array
@@ -287,12 +287,12 @@ spec:
                                   type: object
                               type: object
                             matchLabelKeys:
-                              description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                              description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set.
                               items:
                                 type: string
                               type: array
                             mismatchLabelKeys:
-                              description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                              description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set.
                               items:
                                 type: string
                               type: array
@@ -381,12 +381,12 @@ spec:
                                       type: object
                                   type: object
                                 matchLabelKeys:
-                                  description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                                  description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set.
                                   items:
                                     type: string
                                   type: array
                                 mismatchLabelKeys:
-                                  description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                                  description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set.
                                   items:
                                     type: string
                                   type: array
@@ -476,12 +476,12 @@ spec:
                                   type: object
                               type: object
                             matchLabelKeys:
-                              description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                              description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set.
                               items:
                                 type: string
                               type: array
                             mismatchLabelKeys:
-                              description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                              description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set.
                               items:
                                 type: string
                               type: array
@@ -959,6 +959,7 @@ spec:
                       reached the maximum segment size.
                       Defaults to 3600 seconds.
                     format: int64
+                    minimum: 1.0
                     nullable: true
                     type: integer
                 type: object
@@ -992,6 +993,23 @@ spec:
                     required:
                     - name
                     type: object
+                type: object
+              snapshots:
+                description: |-
+                  Experimental. Snapshot options for the backup.
+                  When set, this takes precedence over the `io.kannika/experimental-snapshots` annotation.
+                nullable: true
+                properties:
+                  enabled:
+                    description: |-
+                      Whether snapshots are enabled.
+                      Enabling does not affect topics that were backed up without snapshots:
+                      their backup still fails when the topic is recreated.
+                      Disabling does not change topics that already have snapshots: they keep them,
+                      but their backup fails when the topic is recreated.
+                    type: boolean
+                required:
+                - enabled
                 type: object
               source:
                 description: Source is the `EventHub` to back up from.
@@ -1157,7 +1175,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -1214,7 +1234,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -1287,7 +1309,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -1320,7 +1344,9 @@ spec:
                                           - Exists
                                           - DoesNotExist
                                           - Gt
+                                          - Gte
                                           - Lt
+                                          - Lte
                                           type: string
                                         value:
                                           nullable: true
@@ -1391,7 +1417,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -1448,7 +1476,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -1521,7 +1551,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -1554,7 +1586,9 @@ spec:
                                           - Exists
                                           - DoesNotExist
                                           - Gt
+                                          - Gte
                                           - Lt
+                                          - Lte
                                           type: string
                                         value:
                                           nullable: true
@@ -1641,7 +1675,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -1698,7 +1734,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -1771,7 +1809,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -1804,7 +1844,9 @@ spec:
                                           - Exists
                                           - DoesNotExist
                                           - Gt
+                                          - Gte
                                           - Lt
+                                          - Lte
                                           type: string
                                         value:
                                           nullable: true
@@ -1837,7 +1879,9 @@ spec:
                                     - Exists
                                     - DoesNotExist
                                     - Gt
+                                    - Gte
                                     - Lt
+                                    - Lte
                                     type: string
                                   value:
                                     nullable: true
@@ -1922,7 +1966,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -1979,7 +2025,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -2052,7 +2100,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -2085,7 +2135,9 @@ spec:
                                           - Exists
                                           - DoesNotExist
                                           - Gt
+                                          - Gte
                                           - Lt
+                                          - Lte
                                           type: string
                                         value:
                                           nullable: true
@@ -2156,7 +2208,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -2213,7 +2267,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -2286,7 +2342,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -2319,7 +2377,9 @@ spec:
                                           - Exists
                                           - DoesNotExist
                                           - Gt
+                                          - Gte
                                           - Lt
+                                          - Lte
                                           type: string
                                         value:
                                           nullable: true
@@ -2406,7 +2466,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -2463,7 +2525,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -2536,7 +2600,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -2569,7 +2635,9 @@ spec:
                                           - Exists
                                           - DoesNotExist
                                           - Gt
+                                          - Gte
                                           - Lt
+                                          - Lte
                                           type: string
                                         value:
                                           nullable: true
@@ -2602,7 +2670,9 @@ spec:
                                     - Exists
                                     - DoesNotExist
                                     - Gt
+                                    - Gte
                                     - Lt
+                                    - Lte
                                     type: string
                                   value:
                                     nullable: true
@@ -2703,7 +2773,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -2760,7 +2832,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -2833,7 +2907,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -2866,7 +2942,9 @@ spec:
                                           - Exists
                                           - DoesNotExist
                                           - Gt
+                                          - Gte
                                           - Lt
+                                          - Lte
                                           type: string
                                         value:
                                           nullable: true
@@ -2937,7 +3015,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -2994,7 +3074,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -3067,7 +3149,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -3100,7 +3184,9 @@ spec:
                                           - Exists
                                           - DoesNotExist
                                           - Gt
+                                          - Gte
                                           - Lt
+                                          - Lte
                                           type: string
                                         value:
                                           nullable: true
@@ -3187,7 +3273,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -3244,7 +3332,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -3317,7 +3407,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -3350,7 +3442,9 @@ spec:
                                           - Exists
                                           - DoesNotExist
                                           - Gt
+                                          - Gte
                                           - Lt
+                                          - Lte
                                           type: string
                                         value:
                                           nullable: true
@@ -3383,7 +3477,9 @@ spec:
                                     - Exists
                                     - DoesNotExist
                                     - Gt
+                                    - Gte
                                     - Lt
+                                    - Lte
                                     type: string
                                   value:
                                     nullable: true
@@ -3416,7 +3512,9 @@ spec:
                               - Exists
                               - DoesNotExist
                               - Gt
+                              - Gte
                               - Lt
+                              - Lte
                               type: string
                             value:
                               nullable: true
@@ -3515,7 +3613,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -3572,7 +3672,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -3645,7 +3747,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -3678,7 +3782,9 @@ spec:
                                           - Exists
                                           - DoesNotExist
                                           - Gt
+                                          - Gte
                                           - Lt
+                                          - Lte
                                           type: string
                                         value:
                                           nullable: true
@@ -3749,7 +3855,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -3806,7 +3914,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -3879,7 +3989,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -3912,7 +4024,9 @@ spec:
                                           - Exists
                                           - DoesNotExist
                                           - Gt
+                                          - Gte
                                           - Lt
+                                          - Lte
                                           type: string
                                         value:
                                           nullable: true
@@ -3999,7 +4113,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -4056,7 +4172,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -4129,7 +4247,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -4162,7 +4282,9 @@ spec:
                                           - Exists
                                           - DoesNotExist
                                           - Gt
+                                          - Gte
                                           - Lt
+                                          - Lte
                                           type: string
                                         value:
                                           nullable: true
@@ -4195,7 +4317,9 @@ spec:
                                     - Exists
                                     - DoesNotExist
                                     - Gt
+                                    - Gte
                                     - Lt
+                                    - Lte
                                     type: string
                                   value:
                                     nullable: true
@@ -4280,7 +4404,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -4337,7 +4463,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -4410,7 +4538,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -4443,7 +4573,9 @@ spec:
                                           - Exists
                                           - DoesNotExist
                                           - Gt
+                                          - Gte
                                           - Lt
+                                          - Lte
                                           type: string
                                         value:
                                           nullable: true
@@ -4514,7 +4646,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -4571,7 +4705,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -4644,7 +4780,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -4677,7 +4815,9 @@ spec:
                                           - Exists
                                           - DoesNotExist
                                           - Gt
+                                          - Gte
                                           - Lt
+                                          - Lte
                                           type: string
                                         value:
                                           nullable: true
@@ -4764,7 +4904,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -4821,7 +4963,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -4894,7 +5038,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -4927,7 +5073,9 @@ spec:
                                           - Exists
                                           - DoesNotExist
                                           - Gt
+                                          - Gte
                                           - Lt
+                                          - Lte
                                           type: string
                                         value:
                                           nullable: true
@@ -4960,7 +5108,9 @@ spec:
                                     - Exists
                                     - DoesNotExist
                                     - Gt
+                                    - Gte
                                     - Lt
+                                    - Lte
                                     type: string
                                   value:
                                     nullable: true
@@ -5061,7 +5211,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -5118,7 +5270,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -5191,7 +5345,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -5224,7 +5380,9 @@ spec:
                                           - Exists
                                           - DoesNotExist
                                           - Gt
+                                          - Gte
                                           - Lt
+                                          - Lte
                                           type: string
                                         value:
                                           nullable: true
@@ -5295,7 +5453,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -5352,7 +5512,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -5425,7 +5587,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -5458,7 +5622,9 @@ spec:
                                           - Exists
                                           - DoesNotExist
                                           - Gt
+                                          - Gte
                                           - Lt
+                                          - Lte
                                           type: string
                                         value:
                                           nullable: true
@@ -5545,7 +5711,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -5602,7 +5770,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -5675,7 +5845,9 @@ spec:
                                                 - Exists
                                                 - DoesNotExist
                                                 - Gt
+                                                - Gte
                                                 - Lt
+                                                - Lte
                                                 type: string
                                               value:
                                                 nullable: true
@@ -5708,7 +5880,9 @@ spec:
                                           - Exists
                                           - DoesNotExist
                                           - Gt
+                                          - Gte
                                           - Lt
+                                          - Lte
                                           type: string
                                         value:
                                           nullable: true
@@ -5741,7 +5915,9 @@ spec:
                                     - Exists
                                     - DoesNotExist
                                     - Gt
+                                    - Gte
                                     - Lt
+                                    - Lte
                                     type: string
                                   value:
                                     nullable: true
@@ -5774,7 +5950,9 @@ spec:
                               - Exists
                               - DoesNotExist
                               - Gt
+                              - Gte
                               - Lt
+                              - Lte
                               type: string
                             value:
                               nullable: true
@@ -6066,12 +6244,12 @@ spec:
                                       type: object
                                   type: object
                                 matchLabelKeys:
-                                  description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                                  description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set.
                                   items:
                                     type: string
                                   type: array
                                 mismatchLabelKeys:
-                                  description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                                  description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set.
                                   items:
                                     type: string
                                   type: array
@@ -6161,12 +6339,12 @@ spec:
                                   type: object
                               type: object
                             matchLabelKeys:
-                              description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                              description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set.
                               items:
                                 type: string
                               type: array
                             mismatchLabelKeys:
-                              description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                              description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set.
                               items:
                                 type: string
                               type: array
@@ -6255,12 +6433,12 @@ spec:
                                       type: object
                                   type: object
                                 matchLabelKeys:
-                                  description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                                  description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set.
                                   items:
                                     type: string
                                   type: array
                                 mismatchLabelKeys:
-                                  description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                                  description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set.
                                   items:
                                     type: string
                                   type: array
@@ -6350,12 +6528,12 @@ spec:
                                   type: object
                               type: object
                             matchLabelKeys:
-                              description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                              description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set.
                               items:
                                 type: string
                               type: array
                             mismatchLabelKeys:
-                              description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                              description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set.
                               items:
                                 type: string
                               type: array
@@ -6934,6 +7112,35 @@ spec:
                     required:
                     - name
                     type: object
+                type: object
+              state:
+                description: The state the restore needs to resume, such as its restore reports.
+                nullable: true
+                properties:
+                  volume:
+                    description: The volume the state is stored on.
+                    nullable: true
+                    properties:
+                      capacity:
+                        description: |-
+                          The capacity of the volume.
+                          Defaults to the capacity configured in the operator.
+                          Once the volume exists, the capacity can only be increased,
+                          and only if the storage class allows volume expansion.
+                        nullable: true
+                        x-kubernetes-int-or-string: true
+                      storageClass:
+                        description: |-
+                          The storage class of the volume.
+                          Defaults to the storage class configured in the operator for the state of restores,
+                          or else the default storage class of the cluster.
+                          Only used when the volume is created.
+                        nullable: true
+                        type: string
+                    type: object
+                    x-kubernetes-validations:
+                    - message: Capacity must match ^([+-]?[0-9.]+)([eEinumkKMGTP]*[-+]?[0-9]*)$
+                      rule: '!has(self.capacity) || self.capacity.matches(r''^([+-]?[0-9.]+)([eEinumkKMGTP]*[-+]?[0-9]*)$'')'
                 type: object
               terminationGracePeriodSeconds:
                 description: |-
@@ -8015,7 +8222,6 @@ spec:
         type: object
     served: true
     storage: true
-    subresources: {}
 ---
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
@@ -8169,7 +8375,6 @@ spec:
         type: object
     served: true
     storage: true
-    subresources: {}
 ---
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
@@ -8362,12 +8567,12 @@ spec:
                                       type: object
                                   type: object
                                 matchLabelKeys:
-                                  description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                                  description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set.
                                   items:
                                     type: string
                                   type: array
                                 mismatchLabelKeys:
-                                  description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                                  description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set.
                                   items:
                                     type: string
                                   type: array
@@ -8457,12 +8662,12 @@ spec:
                                   type: object
                               type: object
                             matchLabelKeys:
-                              description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                              description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set.
                               items:
                                 type: string
                               type: array
                             mismatchLabelKeys:
-                              description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                              description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set.
                               items:
                                 type: string
                               type: array
@@ -8551,12 +8756,12 @@ spec:
                                       type: object
                                   type: object
                                 matchLabelKeys:
-                                  description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                                  description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set.
                                   items:
                                     type: string
                                   type: array
                                 mismatchLabelKeys:
-                                  description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                                  description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set.
                                   items:
                                     type: string
                                   type: array
@@ -8646,12 +8851,12 @@ spec:
                                   type: object
                               type: object
                             matchLabelKeys:
-                              description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                              description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set.
                               items:
                                 type: string
                               type: array
                             mismatchLabelKeys:
-                              description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                              description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set.
                               items:
                                 type: string
                               type: array
@@ -9192,12 +9397,12 @@ spec:
                                       type: object
                                   type: object
                                 matchLabelKeys:
-                                  description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                                  description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set.
                                   items:
                                     type: string
                                   type: array
                                 mismatchLabelKeys:
-                                  description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                                  description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set.
                                   items:
                                     type: string
                                   type: array
@@ -9287,12 +9492,12 @@ spec:
                                   type: object
                               type: object
                             matchLabelKeys:
-                              description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                              description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set.
                               items:
                                 type: string
                               type: array
                             mismatchLabelKeys:
-                              description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                              description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set.
                               items:
                                 type: string
                               type: array
@@ -9381,12 +9586,12 @@ spec:
                                       type: object
                                   type: object
                                 matchLabelKeys:
-                                  description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                                  description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set.
                                   items:
                                     type: string
                                   type: array
                                 mismatchLabelKeys:
-                                  description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                                  description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set.
                                   items:
                                     type: string
                                   type: array
@@ -9476,12 +9681,12 @@ spec:
                                   type: object
                               type: object
                             matchLabelKeys:
-                              description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                              description: MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set.
                               items:
                                 type: string
                               type: array
                             mismatchLabelKeys:
-                              description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set. This is a beta field and requires enabling MatchLabelKeysInPodAffinity feature gate (enabled by default).
+                              description: MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set.
                               items:
                                 type: string
                               type: array

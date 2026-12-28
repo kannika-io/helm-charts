@@ -34,12 +34,14 @@ api:
             enabled: true
             # How often scraped metrics are persisted to the database.
             # Lower values keep the database more up-to-date but increase write load.
-            # The first scrape after startup always persists immediately, regardless of this interval.
+            # The metrics are also persisted when the last viewer of a backup leaves and when the API stops.
             interval: "5m"
         # How long after a backup pod started its topics are reported as starting
         # while the pod has not reported them yet, instead of their last known status.
         # Large backups can take a while before every topic is registered by the worker.
         startingGrace: "60s"
+    cors:
+      allowedOrigins: []
     data:
       # Directory where the API server stores cached data
       # Defaults to /var/lib/kannika
@@ -93,8 +95,21 @@ api:
       enabled: true
       oidc:
         audience: ""
+        clientAuthenticationMethod: ""
+        clientId: ""
+        clientSecret: ""
+        clientType: "public"
         issuerUri: ""
         principalClaimName: ""
+        privateKey: ""
+        redirectUri: ""
+        scope: "openid profile email"
+        secret:
+          clientSecretKey: "clientSecret"
+          create: true
+          name: ""
+          privateKeyKey: "privateKey"
+        sessionTimeout: "30m"
       password: ""
       # Secret configuration:
       # - `create`: when true the chart creates the Secret (default: true for backwards compatibility).
@@ -138,7 +153,7 @@ api:
     pullPolicy: IfNotPresent
     repository: quay.io/kannika/kannika-api
     # Overrides the image tag whose default is the chart appVersion.
-    tag: "0.19.4"
+    tag: "0.20.0"
   imagePullSecrets: []
   nameOverride: ""
   nodeSelector: {}
@@ -242,6 +257,7 @@ console:
         authEndpoint: ""
         # The OIDC client ID.
         clientId: ""
+        clientType: "public"
         # The name of the claim in the access token that contains the user's name
         # It will be used to show the name in the console
         displayNameTokenClaim: ""
@@ -271,7 +287,7 @@ console:
     pullPolicy: IfNotPresent
     repository: quay.io/kannika/kannika-console
     # Overrides the image tag whose default is the chart appVersion.
-    tag: "0.19.4"
+    tag: "0.20.0"
   imagePullSecrets: []
   nameOverride: ""
   nodeSelector: {}
@@ -400,7 +416,7 @@ operator:
     coreImage:
       pullPolicy: IfNotPresent
       repository: quay.io/kannika/kannika-core
-      tag: "0.19.4"
+      tag: "0.20.0"
     # Settings for the event gateway
     # The event gateway is used to ingest events from Kannika Armory components
     eventGateway:
@@ -550,6 +566,18 @@ operator:
         # This takes precedence over the `.config.pod.tolerations` setting.
         # See https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/
         tolerations: []
+      # The state a Restore needs to resume, such as its Restore Reports.
+      state:
+        # Default settings for the volume on which each Restore keeps its state.
+        # Changes only apply to volumes that are created afterwards.
+        volume:
+          # The capacity of the volume.
+          # Can be overridden for each Restore with `.spec.state.volume.capacity`.
+          capacity: 1Gi
+          # The storage class to use.
+          # If not set, the default storage class of the cluster is used.
+          # The `.config.storage.class` setting is not used for these volumes.
+          storageClass: ""
     schemaRegistryBackup:
       pod:
         # Default affinity for SchemaRegistryBackup pods
@@ -623,7 +651,7 @@ operator:
     schemaRegistryImage:
       pullPolicy: IfNotPresent
       repository: quay.io/kannika/kannika-registry-backup
-      tag: "0.19.4"
+      tag: "0.20.0"
     schemaRegistryRestore:
       pod:
         # Default affinity for SchemaRegistryRestore pods
@@ -694,7 +722,7 @@ operator:
         tolerations: []
     # Storage settings
     storage:
-      # The storage class to use
+      # The storage class to use for Volume Storages
       # If not set, the operator will attempt to detect the correct storage class to use.
       class: ""
   configMaps: {}
@@ -704,7 +732,7 @@ operator:
     pullPolicy: IfNotPresent
     repository: quay.io/kannika/kannika-operator
     # Overrides the image tag whose default is the chart appVersion.
-    tag: "0.19.4"
+    tag: "0.20.0"
   imagePullSecrets: []
   nameOverride: ""
   nodeSelector: {}

@@ -9,6 +9,9 @@ data:
     namespaces:
       data: {{ include "kannika-operator.kubernetesNamespace" . | quote }}
       system: {{ .Release.Namespace | quote }}
+    {{- if .Values.config.eventGateway.enabled }}
+    eventGatewayEndpoint: {{ include "kannika-operator.eventGatewayServiceUrl" . | quote }}
+    {{- end }}
     backup:
       {{- if .Values.config.eventGateway.enabled }}
       metricsPushEndpoint: {{ include "kannika-operator.eventGatewayServiceUrl" . | quote }}
@@ -135,6 +138,12 @@ data:
       pod:
     {{- toYaml $restorePodFields | nindent 8 }}
     {{- end }}
+      state:
+        volume:
+          capacity: {{ .Values.config.restore.state.volume.capacity | quote }}
+          {{- if .Values.config.restore.state.volume.storageClass }}
+          storageClass: {{ .Values.config.restore.state.volume.storageClass | quote }}
+          {{- end }}
 
     schemaRegistryBackup:
       {{- if .Values.config.eventGateway.enabled }}
@@ -291,8 +300,21 @@ data:
     {{- if .Values.config.pod.securityContext }}
     {{- $_ := set $podFields "securityContext" .Values.config.pod.securityContext }}
     {{- end }}
+    {{- $podContainerFields := dict }}
     {{- if .Values.config.pod.container.securityContext }}
-    {{- $_ := set $podFields "container" (dict "securityContext" .Values.config.pod.container.securityContext) }}
+    {{- $_ := set $podContainerFields "securityContext" .Values.config.pod.container.securityContext }}
+    {{- end }}
+    {{- if .Values.config.pod.container.readinessProbe }}
+    {{- $_ := set $podContainerFields "readinessProbe" .Values.config.pod.container.readinessProbe }}
+    {{- end }}
+    {{- if .Values.config.pod.container.livenessProbe }}
+    {{- $_ := set $podContainerFields "livenessProbe" .Values.config.pod.container.livenessProbe }}
+    {{- end }}
+    {{- if .Values.config.pod.container.startupProbe }}
+    {{- $_ := set $podContainerFields "startupProbe" .Values.config.pod.container.startupProbe }}
+    {{- end }}
+    {{- if $podContainerFields }}
+    {{- $_ := set $podFields "container" $podContainerFields }}
     {{- end }}
 
 

@@ -2,7 +2,7 @@ image:
   repository: quay.io/kannika/kannika-console
   pullPolicy: IfNotPresent
   # Overrides the image tag whose default is the chart appVersion.
-  tag: "0.19.4"
+  tag: "0.20.0"
 imagePullSecrets: []
 nameOverride: ""
 fullnameOverride: ""
@@ -63,6 +63,7 @@ config:
     oidc:
       # If enabled is true, OIDC authentication will be enabled.
       enabled: false
+      clientType: "public"
       # The OIDC client ID.
       clientId: ""
       # The redirect URI sent to the OIDC provider during login.
